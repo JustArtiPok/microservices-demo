@@ -19,6 +19,9 @@ for ($i = 1; $i -le $N; $i++) {
     $r = Get-Random -Minimum 0 -Maximum 100
     if ($r -lt 10) {
         $kind = "shared"
+        if (-not (Test-Path "protos")) {
+            New-Item -ItemType Directory -Path "protos" -Force | Out-Null
+        }
         Add-Content -Path "protos/demo.proto" -Value "// bench $i"
     }
     else {
